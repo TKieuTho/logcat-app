@@ -281,6 +281,9 @@ final class UploadDumpParser: @unchecked Sendable {
             app = nil; props = []; cur = nil; appInstanceID = nil
             return feed(line)
         }
+        // An unindented line ends the dump, even in the middle of a property block (the phone's log buffer can cut a dump
+        // short, and older Android/GMS such as Android 9 never prints the closing brace). Keep what was read so far.
+        if let f = body.first, f != " ", body != "batch {" { return finish() }
         let t = body.trimmingCharacters(in: .whitespaces)
         if cur != nil {
             if t == "}" {
@@ -300,17 +303,17 @@ final class UploadDumpParser: @unchecked Sendable {
         if t == "user_property {" { cur = (nil, "", nil, nil, nil); return nil }
         if t.hasPrefix("app_instance_id: ") { appInstanceID = String(t.dropFirst(17)).trimmingCharacters(in: .whitespaces); return nil }
         // The dump's own closing brace sits at column 0; everything nested is indented.
-        if body == "}" || body.hasPrefix("} //") {
-            defer { app = nil; props = []; cur = nil; appInstanceID = nil }
-            guard !props.isEmpty else { return nil }
-            if let id = appInstanceID, !id.isEmpty {   // no set time in the dump: epoch 0, which the list shows as blank
-                props.insert(UserPropertyState(rawName: "app_instance_id", value: id, setAt: Date(timeIntervalSince1970: 0), changedAt: nil), at: 0)
-            }
-            return (app ?? "", props)
-        }
-        // Any other unindented line means the dump ended without us seeing the brace.
-        if let f = body.first, f != " ", body != "batch {" { app = nil; props = []; cur = nil; appInstanceID = nil }
         return nil
+    }
+
+    private func finish() -> (app: String, props: [UserPropertyState])? {
+        defer { app = nil; props = []; cur = nil; appInstanceID = nil }
+        guard !props.isEmpty else { return nil }
+        var list = props
+        if let id = appInstanceID, !id.isEmpty {   // no set time in the dump: epoch 0, which the list shows as blank
+            list.insert(UserPropertyState(rawName: "app_instance_id", value: id, setAt: Date(timeIntervalSince1970: 0), changedAt: nil), at: 0)
+        }
+        return (app ?? "", list)
     }
 }
 

@@ -236,4 +236,19 @@ import Foundation
         #expect(snap?.props.first?.value == "876424fcad846aa535cf2033d38b8a66")
         #expect(snap?.props.first { $0.name == "manufacturer" }?.value == "samsung")
     }
+
+    @Test func testDumpWithoutClosingBraceStillYieldsProperties() {   // Android 9 / old GMS: no "}" before the next log line
+        let head = "12-04 17:33:59.823 V/FA-SVC  (13965): "
+        let lines = ["Uploading data. app, uncompressed size, data: com.blossom.tile.match.puzzle, 5370, ", "batch {", "  bundle {",
+                     "    app_instance_id: 6632bd326c6adb2f33c90d2bdc1f503c", "    user_property {", "      set_timestamp_millis: 1796380080481",
+                     "      name: manufacturer", "      string_value: HUAWEI", "    }",
+                     "    user_property {", "      set_timestamp_millis: 1796380439778", "      name: lifetime_use",   // log cut mid-block
+                     "Uploading bundle with GmsCore network library. app: com.blossom.tile.match.puzzle"].map { head + $0 }
+        let parser = UploadDumpParser()
+        var snap: (app: String, props: [UserPropertyState])?
+        for l in lines { if let s = parser.feed(l) { snap = s } }
+        #expect(snap?.app == "com.blossom.tile.match.puzzle")
+        #expect(snap?.props.first?.value == "6632bd326c6adb2f33c90d2bdc1f503c")
+        #expect(snap?.props.first { $0.name == "manufacturer" }?.value == "HUAWEI")
+    }
 }
