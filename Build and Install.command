@@ -13,6 +13,13 @@ BIN="$(swift build -c release --show-bin-path)/SunFirebaseEventStudio"
 APP="build/$APP_NAME.app"
 rm -rf "$APP"; mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
 cp "$BIN" "$APP/Contents/MacOS/SunFirebaseEventStudio"
+# Recent SwiftPM stamps the binary "built with SDK 13", and macOS then draws the old small flat controls.
+# Stamp the real SDK version so buttons keep the current size and look (signed right after, below).
+SDKV="$(xcrun --show-sdk-version 2>/dev/null)"
+if [ -n "$SDKV" ] && command -v vtool >/dev/null 2>&1; then
+  vtool -set-build-version macos 13.0 "$SDKV" -replace -output "$APP/Contents/MacOS/stamped" "$APP/Contents/MacOS/SunFirebaseEventStudio" 2>/dev/null \
+    && mv "$APP/Contents/MacOS/stamped" "$APP/Contents/MacOS/SunFirebaseEventStudio"
+fi
 cp Resources/AppIcon.icns Resources/cat.png "$APP/Contents/Resources/"
 cat > "$APP/Contents/Info.plist" <<PL
 <?xml version="1.0" encoding="UTF-8"?>

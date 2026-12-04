@@ -219,3 +219,21 @@ import Foundation
         #expect(list.first { $0.package == "com.tenqube.notisave" }?.ongoing == true)
     }
 }
+
+@Suite struct UploadDumpTests {
+    @Test func testAppInstanceIDListedWithUserProperties() {
+        let head = "11-12 10:00:01.123 V/FA-SVC (1234): "
+        let lines = ["Uploading data. app, uncompressed size, data: studio.sun.snake.escape.puzzle, 1950, ",
+                     "batch {", "  bundle {", "    app_id: studio.sun.snake.escape.puzzle",
+                     "    app_instance_id: 876424fcad846aa535cf2033d38b8a66", "    user_property {",
+                     "      set_timestamp_millis: 1796367332760", "      name: manufacturer", "      string_value: samsung",
+                     "    }", "  }", "}"].map { head + $0 }
+        let parser = UploadDumpParser()
+        var snap: (app: String, props: [UserPropertyState])?
+        for l in lines { if let s = parser.feed(l) { snap = s } }
+        #expect(snap?.app == "studio.sun.snake.escape.puzzle")
+        #expect(snap?.props.first?.rawName == "app_instance_id")
+        #expect(snap?.props.first?.value == "876424fcad846aa535cf2033d38b8a66")
+        #expect(snap?.props.first { $0.name == "manufacturer" }?.value == "samsung")
+    }
+}

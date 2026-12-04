@@ -1098,7 +1098,7 @@ struct PropertySnapshotSection: View {
                     .frame(width: 170, alignment: .leading).help(p.rawName)
                 Text(p.value.isEmpty ? "—" : p.value).font(.system(size: 12, design: .monospaced)).lineLimit(1)
                     .textSelection(.enabled).frame(maxWidth: .infinity, alignment: .leading)
-                Text(Self.timeFormatter.string(from: p.setAt)).font(.system(size: 10, design: .monospaced)).foregroundStyle(.tertiary)
+                Text(p.setAt.timeIntervalSince1970 > 0 ? Self.timeFormatter.string(from: p.setAt) : "").font(.system(size: 10, design: .monospaced)).foregroundStyle(.tertiary)
                     .help("Thời điểm game đặt giá trị này")
             }
             .opacity(p.isInternal ? 0.5 : 1)

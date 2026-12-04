@@ -259,6 +259,7 @@ struct PropertySnapshot {
 final class UploadDumpParser: @unchecked Sendable {
     private var app: String?
     private var props: [UserPropertyState] = []
+    private var appInstanceID: String?   // bundle-level `app_instance_id:`; not a user_property block, so listed beside them
     private var cur: (name: String?, string: String, int: String?, double: String?, setAt: Double?)?
 
     private static func body(_ line: String) -> Substring? {
@@ -272,12 +273,12 @@ final class UploadDumpParser: @unchecked Sendable {
             guard let r = line.range(of: "Uploading data. app, uncompressed size, data: ") else { return nil }
             let rest = line[r.upperBound...]
             app = rest.prefix { $0 != "," }.trimmingCharacters(in: .whitespaces)
-            props = []; cur = nil
+            props = []; cur = nil; appInstanceID = nil
             return nil
         }
         guard let body = Self.body(line) else { return nil }
         if body.hasPrefix("Uploading data. app, uncompressed size") {   // a new dump started without the old one closing
-            app = nil; props = []; cur = nil
+            app = nil; props = []; cur = nil; appInstanceID = nil
             return feed(line)
         }
         let t = body.trimmingCharacters(in: .whitespaces)
@@ -297,13 +298,18 @@ final class UploadDumpParser: @unchecked Sendable {
             return nil
         }
         if t == "user_property {" { cur = (nil, "", nil, nil, nil); return nil }
+        if t.hasPrefix("app_instance_id: ") { appInstanceID = String(t.dropFirst(17)).trimmingCharacters(in: .whitespaces); return nil }
         // The dump's own closing brace sits at column 0; everything nested is indented.
         if body == "}" || body.hasPrefix("} //") {
-            defer { app = nil; props = []; cur = nil }
-            return props.isEmpty ? nil : (app ?? "", props)
+            defer { app = nil; props = []; cur = nil; appInstanceID = nil }
+            guard !props.isEmpty else { return nil }
+            if let id = appInstanceID, !id.isEmpty {   // no set time in the dump: epoch 0, which the list shows as blank
+                props.insert(UserPropertyState(rawName: "app_instance_id", value: id, setAt: Date(timeIntervalSince1970: 0), changedAt: nil), at: 0)
+            }
+            return (app ?? "", props)
         }
         // Any other unindented line means the dump ended without us seeing the brace.
-        if let f = body.first, f != " ", body != "batch {" { app = nil; props = []; cur = nil }
+        if let f = body.first, f != " ", body != "batch {" { app = nil; props = []; cur = nil; appInstanceID = nil }
         return nil
     }
 }

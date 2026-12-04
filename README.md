@@ -19,9 +19,9 @@ App macOS (SwiftUI, macOS 13+, Apple Silicon) giúp QA xem **event** và **user 
 | Log | Clear View / Clear Device Buffer | Xóa danh sách trong app (⇧⌘K) / xóa log trên máy (`adb logcat -c`, có xác nhận) | Menu ⋯ |
 | Thiết bị | Bắt đầu / Dừng | Một nút: bật thuộc tính debug Firebase (`setprop`, hỏi một lần nếu máy chưa bật cho game đang chọn) rồi ghi log; không tự restart game | Nút Bắt đầu / Dừng |
 | Thiết bị | Restart Game | Force-stop và mở lại game để nhận debug mode (có xác nhận) | Menu ⋯ |
-| Thiết bị | Notification Schedule | Lịch thông báo local game đã hẹn: giờ nổ, đếm ngược, kiểu hẹn, chu kỳ lặp (không có nội dung); tab **Đang hiển thị**: noti đang hiện trên máy với giờ bắn, loại (`campaignId`), tiêu đề, nội dung; tab **Đã ghi**: noti đã thấy từ lúc Start kể cả khi bị vuốt bỏ, lưu thêm vào `Notifications/*.txt` | Menu ⋯ |
-| Thiết bị | Bộ nhớ game (meminfo) | `dumpsys meminfo` của game: TOTAL PSS/RSS/Swap, Java/Native heap, Graphics, số Activity/View/Binder, RAM trống của máy, xu hướng theo thời gian | Menu ⋯ |
-| Thiết bị | Hiệu năng game | FPS, frame giật, CPU, RAM, nhiệt độ/throttle, pin theo thời gian; vạch crash và event Firebase trên biểu đồ; xuất CSV | Menu ⋯ |
+| Thiết bị | Notification Schedule | Lịch thông báo local game đã hẹn: giờ nổ, đếm ngược, kiểu hẹn, chu kỳ lặp (không có nội dung); tab **Đang hiển thị**: noti đang hiện trên máy với giờ bắn, loại (`campaignId`), tiêu đề, nội dung; tab **Đã ghi**: noti đã thấy từ lúc Start kể cả khi bị vuốt bỏ (đánh dấu "đã xoá" khi vắng 2 lần quét liên tiếp, ~10 giây), lưu thêm vào `Notifications/*.txt`; cửa sổ tự làm mới mỗi 5 giây (có công tắc); đọc được cả máy Samsung/Android 15 | Nút Thông báo trên thanh công cụ |
+| Thiết bị | Bộ nhớ game (meminfo) | `dumpsys meminfo` của game: TOTAL PSS/RSS/Swap, Java/Native heap, Graphics, số Activity/View/Binder, RAM trống của máy, xu hướng theo thời gian | Nút Bộ nhớ trên thanh công cụ |
+| Thiết bị | Hiệu năng game | FPS, frame giật, CPU, RAM, nhiệt độ/throttle, pin theo thời gian; vạch crash và event Firebase trên biểu đồ; xuất CSV | Nút Hiệu năng trên thanh công cụ |
 | Thiết bị | Mirror Screen | Chiếu màn hình điện thoại lên Mac bằng scrcpy; tự cài qua Homebrew nếu chưa có | Menu ⋯ |
 | Thiết bị | Chụp / Quay màn hình | Lưu PNG / MP4 (tối đa 3 phút, không có tiếng), copy vào clipboard; chọn thư mục lưu | Nút Chụp, Quay; menu ⋯ |
 | App | Giao diện | Hệ thống / Sáng / Tối; tự co theo cỡ cửa sổ (một hàng công cụ khi rộng, nhiều hàng khi hẹp) | Góc phải trên |
@@ -33,7 +33,7 @@ App macOS (SwiftUI, macOS 13+, Apple Silicon) giúp QA xem **event** và **user 
 1. Chọn **Device** và **Game**.
 2. Bấm **Bắt đầu**: nếu máy chưa bật debug Firebase cho game đang chọn thì app hỏi một lần rồi bật (`setprop`), sau đó ghi log ngay; máy đã bật sẵn thì ghi luôn. App **không** tự đóng hay mở lại game.
 3. Debug mode chỉ có hiệu lực khi game khởi động. Nếu game đang chạy mà event chưa hiện, dùng menu ⋯ → **Restart Game…** (có xác nhận).
-5. **Clear View Only** (⇧⌘K) chỉ xóa danh sách trong app. **Clear Device Log Buffer…** (có cảnh báo) mới chạy `adb logcat -c` trên máy.
+4. **Clear View Only** (⇧⌘K) chỉ xóa danh sách trong app. **Clear Device Log Buffer…** (có cảnh báo) mới chạy `adb logcat -c` trên máy.
 
 Firebase DebugView vẫn là nguồn đối chiếu chính; Logcat chỉ là bằng chứng phụ. App không tạo event giả.
 

@@ -1,6 +1,6 @@
 {
-  "version": "0.6.9",
-  "date": "2026-11-16",
-  "url": "https://github.com/TKieuTho/logcat-app/releases/download/v0.6.9/Logcat-0.6.9-macOS-arm64.zip",
-  "notes": "Ghi lại crash, xem hiệu năng và bộ nhớ game, chụp màn hình nhanh hơn, sửa đọc thông báo trên Samsung."
+  "version": "0.6.10",
+  "date": "2026-12-04",
+  "url": "https://github.com/TKieuTho/logcat-app/releases/download/v0.6.10/Logcat-0.6.10-macOS-arm64.zip",
+  "notes": "Thêm app_instance_id vào bảng Thuộc tính hiện tại (tab User Props); sửa nút bị nhỏ và phẳng ở bản 0.6.9."
 }

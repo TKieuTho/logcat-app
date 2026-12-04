@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.6.10 — 2026-12-04
+- Mới: tab **User Props**, bảng "Thuộc tính hiện tại" thêm dòng **app_instance_id** (ID của app trên máy, đọc từ khối upload của FA-SVC; không nằm trong các khối user_property nên trước đây không hiện). Máy không in khối upload thì không có dòng này. Đã kiểm trên SM-A055F: đọc đúng ID của 4 app.
+- Fix: nút bấm bị nhỏ và phẳng (kiểu cũ) ở bản 0.6.9. Script build giờ gắn đúng phiên bản SDK vào app, nên nút to và có nền như các bản trước.
+
 ## 0.6.9 — 2026-11-16
 - Lịch thông báo: cửa sổ tự làm mới mỗi 5 giây khi đang mở (có công tắc "Tự làm mới"), làm mới ngầm không hiện spinner và không nháy danh sách; đóng cửa sổ thì dừng. Đã kiểm trên SM-A055F: noti mới hiện sau ~5 giây không cần bấm.
 - Thông báo: "đã xoá" chỉ ghi khi noti vắng mặt 2 lần quét liên tiếp (~10 giây), một lần đọc dump lỗi/rỗng không còn đánh dấu xoá cả loạt; noti hiện lại thì bỏ dấu. Loại noti của game đọc thêm từ `groupKey=` ở dòng đầu bản ghi (máy không có `|g:`). Dòng trong file `Notifications/` ghi theo thứ tự cũ → mới. Đã kiểm trên SM-A055F: đăng, ghi nhận, ẩn (snooze), đánh dấu xoá, hiện lại, đủ dòng trong file.
