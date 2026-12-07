@@ -214,6 +214,12 @@ final class StudioModel: ObservableObject {
                 self.selectedSerial = (list.first { $0.state == "device" } ?? list.first)?.serial ?? self.selectedSerial
             }
             self.reconnectStreams()
+            // A phone gone for more than 5 minutes: drop its row and stop waiting for it (Start again when it is back).
+            for serial in RecordingSession.expiredSerials(self.sessions) where !self.streamingSerials.contains(serial) {
+                self.sessions[serial] = nil
+                self.wantedSerials.remove(serial)
+                self.streamGames[serial] = nil
+            }
         }.store(in: &cancellables)
         adb.$status.receive(on: RunLoop.main).sink { [weak self] in self?.statusText = $0 }.store(in: &cancellables)
     }

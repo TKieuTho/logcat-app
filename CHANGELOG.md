@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.6.12 — 2026-12-07
+- Mới: máy mất kết nối quá 5 phút thì dòng phiên (cam) tự bị xoá khỏi danh sách và app thôi tự nối lại máy đó; muốn ghi tiếp thì bấm Start lại. Máy đang ghi, mới mất dưới 5 phút hoặc do bạn bấm Dừng thì giữ nguyên. Event đã ghi vẫn còn.
+
 ## 0.6.11 — 2026-12-04
 - Fix: bảng "Thuộc tính hiện tại" (và dòng **app_instance_id**) trống trên máy có log FA-SVC bị cụt giữa khối upload hoặc không in dấu đóng `}` (thấy trên Huawei ANE-LX2, Android 9): parser giờ chốt danh sách ngay khi gặp dòng không thụt lề, giữ các property đã đọc. Đã kiểm trên log thật của ANE-LX2: 9 lần upload, mỗi lần 19 property, đúng app_instance_id.
 

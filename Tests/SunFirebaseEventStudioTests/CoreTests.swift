@@ -252,3 +252,17 @@ import Foundation
         #expect(snap?.props.first { $0.name == "manufacturer" }?.value == "HUAWEI")
     }
 }
+
+@Suite struct SessionExpiryTests {
+    @Test func lostForOverFiveMinutesExpiresButStoppedAndRecentDoNot() {
+        let now = Date()
+        func s(_ id: String, lost: TimeInterval? = nil, stopped: Bool = false) -> RecordingSession {
+            var r = RecordingSession(serial: id, game: .allCases[0], startLog: now, startMac: now)
+            if let l = lost { r.lostMac = now.addingTimeInterval(-l) }
+            if stopped { r.stoppedMac = now }
+            return r
+        }
+        let all = ["old": s("old", lost: 301), "fresh": s("fresh", lost: 299), "live": s("live"), "stopped": s("stopped", lost: 900, stopped: true)]
+        #expect(RecordingSession.expiredSerials(all, now: now) == ["old"])
+    }
+}

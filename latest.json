@@ -1,6 +1,6 @@
 {
-  "version": "0.6.11",
-  "date": "2026-12-04",
-  "url": "https://github.com/TKieuTho/logcat-app/releases/download/v0.6.11/Logcat-0.6.11-macOS-arm64.zip",
-  "notes": "Sửa bảng Thuộc tính hiện tại và app_instance_id trống trên máy có log FA-SVC bị cụt hoặc không có dấu đóng (Huawei ANE-LX2, Android 9)."
+  "version": "0.6.12",
+  "date": "2026-12-07",
+  "url": "https://github.com/TKieuTho/logcat-app/releases/download/v0.6.12/Logcat-0.6.12-macOS-arm64.zip",
+  "notes": "Máy mất kết nối quá 5 phút thì dòng phiên tự bị xoá khỏi danh sách."
 }

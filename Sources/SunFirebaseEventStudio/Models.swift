@@ -543,6 +543,14 @@ struct RecordingSession {
     var stoppedMac: Date?
     var lostMac: Date?
     var gapText: String?
+
+    /// How long a phone may stay disconnected before its row is dropped from the list.
+    static let lostGrace: TimeInterval = 5 * 60
+
+    /// Phones that dropped off and have not come back within `lostGrace` (never the ones the user stopped by hand).
+    static func expiredSerials(_ sessions: [String: RecordingSession], now: Date = Date()) -> [String] {
+        sessions.values.filter { $0.stoppedMac == nil && ($0.lostMac.map { now.timeIntervalSince($0) > lostGrace } ?? false) }.map(\.serial)
+    }
 }
 
 
