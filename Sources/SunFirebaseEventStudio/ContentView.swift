@@ -525,6 +525,10 @@ struct ContentView: View {
             }.padding(.horizontal, 14).padding(.vertical, 10)
     }
 
+    private var listScrollKey: String {
+        "\(model.searchText)|\(model.kindFilter.rawValue)|\(model.selectedSerial ?? "")|\(model.crashAllApps)|\(model.crashKinds.map(\.rawValue).sorted())|\(model.detailedList)"
+    }
+
     private var eventList: some View {
         VStack(spacing: 0) {
             ViewThatFits(in: .horizontal) {
@@ -565,6 +569,9 @@ struct ContentView: View {
                         }
                     }
                 }
+                // Any input that reshapes the list = new scroll view: a LazyVStack keeps the old offset, which can lie past the end of a shorter list (blank list).
+                .id(listScrollKey)
+                .onAppear { if model.autoScroll, let id = model.visibleEvents.last?.id { proxy.scrollTo(id, anchor: .bottom) } }
                 .overlay { if model.visibleEvents.isEmpty { emptyState } }
                 .onChange(of: model.visibleEvents.last?.id) { id in
                     if model.autoScroll, let id { proxy.scrollTo(id, anchor: .bottom) }
