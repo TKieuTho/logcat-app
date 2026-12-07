@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.6.13 — 2026-12-07
+- Sửa: search ra kết quả ("N found") nhưng danh sách event trống, phải đổi tab rồi quay lại mới thấy. Nguyên nhân là vị trí cuộn cũ nằm ngoài danh sách đã ngắn lại. Giờ danh sách tự về đúng vị trí (cuối nếu Auto-scroll bật, đầu nếu tắt) khi đổi search, tab lọc, máy, bộ lọc crash hoặc chế độ xem gọn/chi tiết.
+
 ## 0.6.12 — 2026-12-07
 - Mới: máy mất kết nối quá 5 phút thì dòng phiên (cam) tự bị xoá khỏi danh sách và app thôi tự nối lại máy đó; muốn ghi tiếp thì bấm Start lại. Máy đang ghi, mới mất dưới 5 phút hoặc do bạn bấm Dừng thì giữ nguyên. Event đã ghi vẫn còn.
 

@@ -1,6 +1,6 @@
 {
-  "version": "0.6.12",
+  "version": "0.6.13",
   "date": "2026-12-07",
-  "url": "https://github.com/TKieuTho/logcat-app/releases/download/v0.6.12/Logcat-0.6.12-macOS-arm64.zip",
-  "notes": "Máy mất kết nối quá 5 phút thì dòng phiên tự bị xoá khỏi danh sách."
+  "url": "https://github.com/TKieuTho/logcat-app/releases/download/v0.6.13/Logcat-0.6.13-macOS-arm64.zip",
+  "notes": "Sửa danh sách event bị trống sau khi search hoặc đổi bộ lọc."
 }
