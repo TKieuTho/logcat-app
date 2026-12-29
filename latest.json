@@ -1,6 +1,6 @@
 {
-  "version": "0.6.13",
-  "date": "2026-12-07",
-  "url": "https://github.com/TKieuTho/logcat-app/releases/download/v0.6.13/Logcat-0.6.13-macOS-arm64.zip",
-  "notes": "Sửa danh sách event bị trống sau khi search hoặc đổi bộ lọc."
+  "version": "0.6.14",
+  "date": "2026-12-29",
+  "url": "https://github.com/TKieuTho/logcat-app/releases/download/v0.6.14/Logcat-0.6.14-macOS-arm64.zip",
+  "notes": "Thêm game Tidy World vào ô chọn game."
 }

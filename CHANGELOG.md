@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.6.14 — 2026-12-29
+- Thêm game **Tidy World** (`studio.sun.my.tidy.world.sorting.puzzle`) vào ô chọn game. Đã thấy game cài trên SM-A055F và một máy Redmi, đọc được event trên Redmi.
+
 ## 0.6.13 — 2026-12-07
 - Sửa: search ra kết quả ("N found") nhưng danh sách event trống, phải đổi tab rồi quay lại mới thấy. Nguyên nhân là vị trí cuộn cũ nằm ngoài danh sách đã ngắn lại. Giờ danh sách tự về đúng vị trí (cuối nếu Auto-scroll bật, đầu nếu tắt) khi đổi search, tab lọc, máy, bộ lọc crash hoặc chế độ xem gọn/chi tiết.
 

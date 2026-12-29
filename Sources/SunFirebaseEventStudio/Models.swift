@@ -128,6 +128,7 @@ enum GamePackage: String, CaseIterable, Identifiable {
     case snakeEscape = "studio.sun.snake.escape.puzzle"
     case blossomMaster = "com.blossom.tile.match.puzzle"
     case solitaire = "studio.sun.solitaire.classic.card.klondike.patience"
+    case tidyWorld = "studio.sun.my.tidy.world.sorting.puzzle"
 
     var id: String { rawValue }
     var title: String {
@@ -137,6 +138,7 @@ enum GamePackage: String, CaseIterable, Identifiable {
         case .snakeEscape: return "Snake Escape"
         case .blossomMaster: return "Blossom Master"
         case .solitaire: return "Solitaire Classic"
+        case .tidyWorld: return "Tidy World"
         }
     }
 }
